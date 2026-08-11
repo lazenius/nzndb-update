@@ -7,7 +7,7 @@
 # 설계 문서: docs/superpowers/specs/2026-08-04-academyinfo-cron-redesign-design.md
 #
 # 변경 요지
-#   - school-indicators: 30분 간격 롤링(중첩 발생) → 매일 1회 stale-first 13학교
+#   - school-indicators: 30분 간격 롤링(중첩 발생) → 매일 1회 377개교 전량 수집
 #   - 모든 잡에 flock -n 적용 (중복 실행 시 큐잉 없이 스킵)
 #   - 경부하 잡을 01:00~01:55에 모아 무거운 잡(02:30, 05:00)과 분리
 #   - 락 파일은 /var/www/html/update/.locks/ (ec2-user 소유, /var/lock 은 권한 없음)
