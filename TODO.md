@@ -1,30 +1,23 @@
 <!-- 다음 세션 시작 메모 — 자동 생성, 수동 편집 금지 -->
-> **마지막 세션:** 2026-08-06 | 서버 `5276d88` (로컬 git 없음 — 커밋은 서버에서만)
+> **마지막 세션:** 2026-08-11 | 서버 `0ccfdf8` (로컬 git 없음 — 커밋은 서버에서만)
 >
 > **완료한 작업:**
-> - 첫 실실행(08-05 02:30) 점검 — 전량 적재 0건, 04:10 timeout kill, replay 락 충돌로 미실행 확인
-> - 429 진짜 원인 규명: **엔드포인트당 일일 1,000회 한도**. 3일 연속 성공 호출이 정확히 1,000에서 끊김. 차단·제재 아님, 자정 리셋 정상
-> - 원인은 indctId 팬아웃 — 유효 코드 2개(`66`,`67`)인데 83개 전량 곱함. `13학교 × 83 = 1,079 > 1,000` 로 설계 시점부터 한도 초과값
-> - livelock 발견·해소 — 0건 응답 학교는 `recv_time` 이 안 올라가 같은 13개교 무한 재선정. `school_indicator_attempt` 대장 신설
-> - 학교당 40콜(엔드포인트별 최대 754/1,000)로 축소 → **stale 롤링 폐기, 377개교 전량 매일 수집**으로 전환
-> - 엔드포인트별 예산(900) + 429 서킷 브레이커(연속 5) 추가, 요청 지연 0.6/3.0초 → 0.1초
-> - 크론 교체 완료 (잡 16→15): `--stale-limit 13` 제거, 04:10 replay 잡 삭제
-> - 검증: 스모크 38콜/43행, 20개교 760콜 전량 성공, 브레이커 5건 정확 발동
-> - **377개교 전량 수동 실행 실증** — 59분 53초, 14,326콜(=377×38) 성공, 적재 14,169행, 시도 대장 377개교 전원, 최대 소비 엔드포인트 754/1,000(75%)로 예산 900 적정 확인
->
-> - **저장소 구조 정립 (08-06, irio 방식)** — 서버를 origin/main 에 재정렬해 06-27부터의 히스토리 분기 해소(`0a6b226`) 후, **로컬 git 제거**. 커밋 주체가 서버 하나뿐이라 분기 재발이 구조적으로 불가능. 로컬은 코드 0개·git 없는 문서 전용. 규칙은 AGENTS.md §저장소 운용(`5276d88`)
-> - 단위 테스트 24개로 확장 (화이트리스트·예산 절단·브레이커·시도 대장 신규 4건), 전량 통과
+> - update cron 13개 등록·실행 상태 점검: crond 정상, 8/10 월요일 6개·8/11 school-indicator 전량 배치 성공
+> - certbot 중복 cron을 root crontab 1개로 통합하고 `/usr/sbin` 포함 PATH 유지
+> - `kmu.roboco.de` Nginx 설정·DNS 확인, Nginx 테스트와 Certbot dry-run 성공
+> - school-indicators 설명을 실제 운영값인 377개교 전량 매일 수집으로 갱신
 >
 > **남은 작업:**
-> - 08-06 02:30 크론 경로 확인 — flock 획득·로그 append 정상 동작만 (수치는 전량 실행으로 선검증 완료)
-> - 서버 `/var/www/html/update` 가 웹 루트 아래 — Nginx 에서 접근 차단돼 있는지 확인 (코드·문서 노출 여부)
+> - 2026-08-11 15:00 certbot 실제 cron 성공 로그 확인
 > - 서버 career, academyinfo 수집/DB 구축 계속 개발, 실유입 검증
-> - robocode-admin/db/ 에 update DB 모니터링용 html/php 페이지 계속 구축
+> - robocode-admin/db/ update DB 모니터링 후속 작업
 >
-> **다음에 시작할 곳:** 08-06 02:30 배치 로그(`logs/sync_school_indicator_batch.log`) 확인 — `batch completed`·콜수 14,326+754 여부. RDS `max_connections` 확대·`MAX_USER_CONNECTIONS` 계정 격리는 설계문서 §11 후속 권고(별도 승인 필요).
+> **다음에 시작할 곳:** 15:00 이후 crond journal에서 certbot 갱신 오류 재발 여부 확인.
 <!-- /다음 세션 시작 메모 -->
 
 - [ ] caveman 모드 적용 유지
+- [ ] [보안] 서버 SSH post-quantum key exchange 미지원 경고 점검
+- [ ] [보안] 미추적 `career/include/common.py`의 레거시 DB 자격증명 제거·용도 폐기 확인
 - [x] 2026-08-05 academyinfo skip TSV 실발생분 재처리 후 누락 여부 재검증 → 11,338행 중 99.96%가 한도 소진분이라 재처리 무의미, replay 경로 폐기
 - [x] 2026-07-02 로컬 도커 서버에 update 폴더 연결
 - [x] 2026-08-05 academyinfo HTTP 429 원인 파악 — 엔드포인트당 일일 1,000회 한도 소진 (indctId 83개 팬아웃)
@@ -34,11 +27,7 @@
 - [x] 2026-08-06 서버 nzndb-update push 정상화 — 서버를 origin/main 에 재정렬, 서버가 직접 push (`0a6b226`). 로컬은 sparse-checkout 문서 전용으로 전환
 - [x] 2026-08-05 academyinfo school_indicator 첫 실실행 로그로 `--stale-limit 13` 재튜닝 → stale 롤링 폐기, 전량 매일 수집으로 전환
 - [x] 2026-08-05 academyinfo school_indicator 전량 수집 실증 — 377개교 59분 53초, 14,326콜 성공, 적재 14,169행
-- [ ] academyinfo school_indicator 크론 경로 확인 (08-06 02:30 flock 획득·로그 append)
-- [ ] academyinfo skip TSV 아카이브(`logs/archive/sync_school_indicator_skips-20260805.tsv`) 폐기 여부 판단
 - [ ] (나중에) robocode-admin school_indicator 모니터링 로그 기준을 a~d 에서 batch 로 변경
-- [ ] (나중에) career sync-subject-detail 월배치 첫 실실행 후 로그/적재 건수 검증
-- [ ] (나중에) career sync-aptitude-meta 월배치 첫 실실행 후 로그/적재 건수 검증
 - [ ] (나중에) career aptitude v1 검사번호 목록 확인 후 문항 캐시 확장
 
 - [x] 2026-06-26 career 적성검사 API 사용자용 웹 연동 설계 문서 작성
@@ -46,10 +35,7 @@
 - [x] 2026-06-27 academyinfo/career 스펙 구현 범위 1~3번 분석 (부분구현 목록, 미구현 표, 코드 기준 endpoint 체크리스트)
 
 - [ ] robocode-admin/db/ 에 update DB 모니터링용 html/php 페이지 계속 구축
-- [ ] omx team으로 nznlab 조회 라이브러리 구현 및 robocode-admin 연동 테스트
 - [x] 2026-06-27 robocode-admin/db 모니터링 1차 구현 (스펙 전체보기, 학교 조회, 학과 조회, 수집 로그)
-- [ ] (나중에) 서버 academyinfo/common.py 미추적 파일 정리
-- [ ] 지난 세션 중단된 omx team 상태 점검 및 재개
 
 - [x] 2026-06-26 update / robocode-admin 역할 분리 문서화
 
@@ -65,6 +51,24 @@
 - [ ] robocode-admin/db 서버본을 로컬에도 동기화
 - [ ] nznlab/db/career, academyinfo 서버본을 로컬에도 동기화
 ## 완료
+- [x] 2026-08-11 certbot cron 중복·PATH 오류 해결 — root crontab 1개로 통합, kmu.roboco.de dry-run 성공
+- [x] 2026-08-11 ec2-user crontab school-indicators 설명을 377개교 전량 매일 수집으로 갱신
+- [x] 2026-08-11 서버 update cron 작업 점검 — crond active/enabled, 수집 13개 등록, 8/10 월요일 6개·8/11 일일 배치 정상, 실행 중 수집기 없음
+- [x] 2026-08-07 academyinfo regional-indicators·career subject-detail 복구 — DB 연결 8/30에서 순차 실행, regional 654/654·subject-detail 557/557 갱신, 연결 8/30 복귀
+- [x] 2026-08-07 career OpenAPI HTTP 5xx 재시도 추가 — 실배치 중 HTTP 500 2건 자동 복구, 전체 exit 0, 단위 테스트 8개 통과, 서버 커밋·push `2204bc5`
+- [x] 2026-08-07 서버 cron 잡 현황·최근 실행 결과 점검 — crond active, update 13개+CloudWatch 2개 등록, 배포 스냅샷 일치, 11개 성공·2개 RDS 연결 오류, 실행 중 수집기·락 없음
+- [x] 2026-08-06 8/4 사이트 장애·Claude 조치·cron 재설치 타임라인 재확인 — school-indicators 25~28개가 RDS 연결 고갈, subject-detail은 피해 잡; 13:27 kill·13:32 timeout·20:43 flock/분산 cron 설치, 8/5 14:33 전량수집 cron 재교체 확인
+- [x] 2026-08-06 update 미완료 확인 사항 우선 점검 — 월배치 2종·Nginx 노출·skip 아카이브·common.py·aptitude v1 상태 확인, subject-detail 복구만 버그로 분리
+- [x] 2026-08-06 서버 `/var/www/html/update` Nginx 외부 노출 확인 — nazuni.net docroot 분리, `/update` alias·symlink 없음, 민감 추정 경로 HTTPS 404
+- [x] 2026-08-06 academyinfo skip TSV 아카이브 폐기 여부 판단 — 코드 자동 참조 없음, 수동 재처리용 보관본이라 폐기 가능; 파일 삭제는 미수행
+- [x] 2026-08-06 career sync-subject-detail 월배치 첫 실실행 검증 — 8/4 02:30 crond 발사 후 RDS `Too many connections`로 즉시 실패, raw·DB 최신 recv_time 7/4; 복구 버그로 분리
+- [x] 2026-08-06 career sync-aptitude-meta 월배치 첫 실실행 검증 — 8/5 정상 완료, 검사 2건·문항 291건 적재
+- [x] 2026-08-06 서버 academyinfo/common.py 미추적 상태 확인 — 파일 이미 없음, 런타임은 추적 중인 include/common.py 사용
+- [x] 2026-08-06 중단된 OMX 상태 검토·정리 — 활성 팀·tmux·worker 없음 확인, 완료/취소된 stale 세션 `omx-1782544261027-5hk8in` session-scoped clear 후 상태 경로에서 제거, 중복 재개 TODO 제거
+- [x] 2026-08-06 서버 certbot 자동 갱신 시각·조건 확인 — 매일 03:00·15:00 KST 실행, 갱신 성공 시 nginx reload
+- [x] 2026-08-06 서버 root certbot 인증서 갱신 및 cron 재발 방지 — admin.roboco.de·nazuni.net·roboco.de 갱신(2026-11-03), 중복 cron 2행→1행, `/usr/sbin` PATH 추가, 6개 인증서 dry-run 성공
+- [x] 2026-08-06 서버 백그라운드 작업·cron·최근 로그 상태 확인 — 실행 중 수집기·보유 락 없음, crond active, 02:30 school-indicator 전량 배치 03:17:50 정상 완료(377개교·14,326요청·skip 0·오류 0)
+- [x] 2026-08-06 academyinfo school_indicator 크론 경로 확인 — 02:30 로그 append 시작, 03:17:50 `batch completed` 확인
 - [x] 2026-08-05 academyinfo 수집을 엔드포인트 일일 한도(1,000회) 기반 전량 매일 수집으로 전환 — 429 원인이 indctId 83개 팬아웃에 의한 한도 소진임을 실측 규명, indctId 화이트리스트·엔드포인트 예산·429 서킷 브레이커·시도 대장(livelock 해소) 도입, 크론 잡 16→15 (서버 `6316bbd`)
 - [x] 2026-08-05 [버그] academyinfo school_indicator_list OpenAPI HTTP 429 완화 및 롤링 cron 배치 안정화 — RDS 커넥션 고갈 장애 원인 규명, stale-first 롤링 전환, flock 도입, 크론 14슬롯 재배치, logrotate 설치
 - [x] 2026-07-20 academyinfo 창업지원 적재 배치화 및 startup_support_list 학교·연도 인덱스 반영
