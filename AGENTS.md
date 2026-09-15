@@ -77,6 +77,6 @@ ssh nazuni.net "cd /var/www/html/update && git add -A && git commit -m 'docs: ..
 ## 향후 예정
 
 - 필요 시 하위 도메인별 디렉터리 추가
-  - 예: `career/`, `academyinfo/`
+  - 예: `career/`, `academyinfo/`, `schoolinfo/`(학교알리미 — RDS·경기 3개 시군구 주간 수집 운영, 서울·경기 전체 확장은 후속)
 - 필요 시 수집 실행 기준 문서, 배포 기준 문서 추가
 - 서버 기준 GitHub 저장소 `nzndb-update` 구조를 계속 이 프로젝트 설명에 맞춰 정리한다.

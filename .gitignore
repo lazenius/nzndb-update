@@ -5,8 +5,13 @@ __pycache__/
 academyinfo/include/common_local.py
 career/include/common_local.py
 career/include/common.py
+schoolinfo/include/common_local.py
+schoolinfo/include/schoolinfo_api_key
+schoolinfo/include/rds-global-bundle.pem
 academyinfo/logs/
 academyinfo/raw/
 career/logs/
 career/raw/
+schoolinfo/logs/
+schoolinfo/raw/
 .locks/

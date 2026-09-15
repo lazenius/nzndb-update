@@ -32,6 +32,10 @@
 50 1 5 * * cd /var/www/html/update/career && flock -n /var/www/html/update/.locks/career-aptitude-meta.lock timeout -k 60 1800 /usr/bin/python3 update_career.py sync-aptitude-meta >> logs/sync_aptitude_meta.log 2>&1
 # END career
 
+# BEGIN schoolinfo
+10 3 * * 1 cd /var/www/html/update/schoolinfo && flock -n /var/www/html/update/.locks/schoolinfo-weekly.lock timeout -k 60 14400 /bin/bash -lc 'year=$(date +\%Y); for sgg in 41150 41250 41630; do /usr/bin/python3 update_schoolinfo.py sync-scope --api-type 0 --sido 41 --sgg "$sgg" --schul-knd 04; for api_type in 63 09 51 10; do /usr/bin/python3 update_schoolinfo.py sync-scope --api-type "$api_type" --sido 41 --sgg "$sgg" --schul-knd 04 --pban-year "$year"; done; done' >> logs/sync_weekly.log 2>&1
+# END schoolinfo
+
 # ============================================================================
 # 롤백용 원본 (2026-08-04 재설계 직전 상태). 문제 시 위 블록과 교체.
 # ============================================================================
