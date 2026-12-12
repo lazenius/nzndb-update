@@ -4,7 +4,7 @@
 
 # ============================================================================
 # 2026-08-04 수집 크론 재설계
-# 설계 문서: docs/superpowers/specs/2026-08-04-academyinfo-cron-redesign-design.md
+# 설계 문서: academyinfo/CRON_REDESIGN_2026-08-04.md
 #
 # 변경 요지
 #   - school-indicators: 30분 간격 롤링(중첩 발생) → 매일 1회 377개교 전량 수집
