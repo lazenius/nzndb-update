@@ -13,7 +13,7 @@
 ## 1. 확정된 API 스펙 — `schoolinfo/API_SPEC.md` 참고
 
 - Base URL: `https://www.schoolinfo.go.kr/openApi.do`
-- 인증: 카카오 소셜로그인으로 발급받은 `apiKey` (이미 발급 완료, 값은 `_lab/CLAUDE.local.md`에 등록 예정 — §5 참고)
+- 인증: 카카오 소셜로그인으로 발급받은 `apiKey` (이미 발급 완료, 값은 `_lab/secrets.local.md`에 등록 예정 — §5 참고)
 - 공통 요청 파라미터(전 API 공통, 4개 전부 필수): `apiKey`, `apiType`, `sidoCode`, `sggCode`, `schulKndCode`
 - 응답: JSON, 공통 래퍼 `{"resultCode":"success","resultMsg":"성공","list":[...]}`
 - 자료 범위: 최근 3년만 제공(그 이전은 EDSS 별도 신청 — 이 구현 범위 밖)
@@ -41,7 +41,7 @@
 2. 응답 실물에서 연도 관련 필드 유무 확인 → `DB_SCHEMA.md` §0 `year` 처리 방식 확정하고 문서 갱신.
 3. 좁은 스코프(예: `sidoCode=11&sggCode=11110&schulKndCode=04`) 1건으로 apiType=0 실호출 → `학교알리미_OpenAPI_출력값.xlsx`의 학교기본정보 시트와 필드명 1:1 대조, 불일치 있으면 `DB_SCHEMA.md` 갱신.
 4. 서버 DB 인스턴스/스키마명 결정 (`SCHOOLINFO_DB` 등 — `academyinfo`의 `ACADEMYINFO_DB` 명명 패턴 참고), 문자셋 `utf8mb4`.
-5. `apiKey`를 서버 `schoolinfo/include/common_local.py`에 등록 — 실값은 `_lab/CLAUDE.local.md`에도 동기화(로컬 세션이 처리, Codex는 서버 파일만 작성하고 값은 사용자에게 전달받음).
+5. `apiKey`를 서버 `schoolinfo/include/common_local.py`에 등록 — 실값은 `_lab/secrets.local.md`에도 동기화(로컬 세션이 처리, Codex는 서버 파일만 작성하고 값은 사용자에게 전달받음).
 
 완료 기준: apiKey 실호출 성공, 연도 필드 처리 방식 확정, DB 인스턴스 결정.
 

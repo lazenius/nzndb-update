@@ -1,5 +1,24 @@
 # CHANGELOG
 
+## 2026-08-28
+
+### 프로젝트 개명 · 로컬 구조 정리
+- **`update` → `admissions-db` 개명.** 옛 이름은 서버 디렉터리명(`/var/www/html/update`)을
+  그대로 따온 것이라 의미가 없었다. 서버 디렉터리·GitHub `nzndb-update` 는 그대로.
+  거버넌스 반영: `00-core/governance/domains/04-academy.md`, `00-core/governance/lab/AGENTS.md`.
+- **로컬 전용 git 상태 명문화.** 2026-08-26 원격 없는 로컬 git 재도입분을 `AGENTS.md` §저장소 운용에
+  반영 — 08-06 의 "로컬 git 없음" 서술을 정정. 서버와 원격 미공유라 히스토리 분기 재발 불가.
+- 루트 일회성 기획 문서 5종(`FOLLOWUP_NEXT_STEPS.md`, `IMPLEMENTATION_GAPS.md`,
+  `UPDATE_MONITORING_DATA_CONTRACT.md`, `UPDATE_ROBOCODE_ADMIN_SPLIT.md`,
+  `worker-3-task-3-summary.md`) → `docs/archive/` 이동.
+- `docs/superpowers/specs/…-academyinfo-cron-redesign-design.md` → `academyinfo/CRON_REDESIGN_2026-08-04.md`,
+  빈 `docs/superpowers/` 트리 제거.
+- `robocode-admin/db/index.html` 잔재 제거 (robocode-admin 프로젝트 소관). 관련 방치 TODO 는
+  `04-academy/robocode-admin/TODO.md` 로 이관.
+- 빈 `academyinfo/tests/`·`career/tests/` 제거 (테스트는 서버 전용).
+- `.gitignore` 에 `raw/` 추가 (AGENTS.md 서술과 일치화).
+- 완료 이력 99건 → `TODO.archive.md` 분리.
+
 ## 2026-08-06
 
 ### 저장소 구조

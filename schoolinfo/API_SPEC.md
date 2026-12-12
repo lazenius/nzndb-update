@@ -7,7 +7,7 @@
 
 - 카카오 계정 소셜로그인으로 인증키(`apiKey`) 발급 (`OPENAPI > 로그인 > 소셜미디어 로그인` → `OPENAPI > 마이페이지`에서 확인).
 - 인증키는 계정 단위 1개. 만료·갱신 정책은 가이드에 명시 없음 — 운영 중 401/403 발생 시 마이페이지 재확인.
-- 발급된 키는 `_lab/CLAUDE.local.md`에 등록 후 서버 `schoolinfo/include/common_local.py`로 동기화 (기존 도메인과 동일 절차).
+- 발급된 키는 `_lab/secrets.local.md`에 등록 후 서버 `schoolinfo/include/common_local.py`로 동기화 (기존 도메인과 동일 절차).
 
 ## 2. 공통 요청 스펙
 
