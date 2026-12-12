@@ -1,11 +1,14 @@
 import unittest
 from pathlib import Path
 
+# 기획 문서는 2026-08-28 docs/archive/ 로 이동 — 실행 위치와 무관하게 저장소 루트 기준으로 찾는다
+ARCHIVE_DIR = Path(__file__).resolve().parents[1] / "docs" / "archive"
+
 
 class MonitoringContractDocTest(unittest.TestCase):
     def setUp(self):
-        self.split_text = Path('UPDATE_ROBOCODE_ADMIN_SPLIT.md').read_text()
-        self.contract_text = Path('UPDATE_MONITORING_DATA_CONTRACT.md').read_text()
+        self.split_text = (ARCHIVE_DIR / 'UPDATE_ROBOCODE_ADMIN_SPLIT.md').read_text(encoding='utf-8')
+        self.contract_text = (ARCHIVE_DIR / 'UPDATE_MONITORING_DATA_CONTRACT.md').read_text(encoding='utf-8')
 
     def test_includes_career_status_sql_contract(self):
         self.assertIn("## 7. robocode-admin 1차 데이터 계약 고정", self.split_text)

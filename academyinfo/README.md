@@ -87,7 +87,7 @@ python3 update_academyinfo.py sync-school-indicators --scope latest --school-off
   - 마지막 `[batch] offset=<n> limit=<m>` 헤더
   - 마지막 `HTTP 429` 발생 여부
   - 마지막 `batch completed ... processed_schools=<n>` 종료 로그
-- 상세 운영 기준은 `COLLECTION_PLAN.md`, 모니터링 계약은 루트 `UPDATE_MONITORING_DATA_CONTRACT.md` 를 따른다.
+- 상세 운영 기준은 `COLLECTION_PLAN.md`, 모니터링 계약은 `docs/archive/UPDATE_MONITORING_DATA_CONTRACT.md` 를 따른다.
 
 ## 주의
 
