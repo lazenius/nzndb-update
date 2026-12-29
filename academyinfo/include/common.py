@@ -1,7 +1,9 @@
 import importlib.util
 import os
+import socket
 import time
 from datetime import datetime
+from http.client import IncompleteRead
 from pathlib import Path
 from urllib.parse import urlencode
 from urllib.error import HTTPError, URLError
@@ -172,6 +174,11 @@ def fetch_xml(service_host, endpoint_path, params):
             if attempt == len(delays):
                 raise
             log(f'재시도 예정: URL 오류 {endpoint_path} attempt={attempt} error={exc.reason}')
+        # urlopen이 URLError로 감싸지 않는 응답 대기·본문 읽기 중의 끊김과 시간 초과
+        except (ConnectionError, IncompleteRead, socket.timeout, TimeoutError) as exc:
+            if attempt == len(delays):
+                raise
+            log(f'재시도 예정: 연결 오류 {endpoint_path} attempt={attempt} error={type(exc).__name__}')
 
 
 def save_raw(job_name, endpoint_name, page_no, xml_bytes):
